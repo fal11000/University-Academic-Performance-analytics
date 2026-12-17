@@ -1,0 +1,121 @@
+total_curated_students	avg_university_cgpa	avg_university_attendance_pct	students_below_75_attendance	students_with_active_backlogs	at_risk_students	placement_cycle_students	placed_students	overall_placement_rate_pct	avg_accepted_ctc_lpa	median_accepted_ctc_lpa	max_ctc_lpa
+9857	7.68	77.52	3816	1441	3851	5499	3517	63.96	11.64	11.81	27.91
+department_code	department_name	program_code	total_students	weighted_avg_cgpa	weighted_avg_sgpa	weighted_avg_marks	active_backlog_student_pct	cgpa_rank
+AI_DS	Artificial Intelligence and Data Science	MTECH	381	8.30	8.22	78.73	4.20	1
+CSE	Computer Science and Engineering	MTECH	605	8.23	8.19	77.99	4.46	2
+MBA	Master of Business Administration	MBA	827	8.23	8.16	78.01	4.47	2
+IT	Information Technology	MTECH	383	8.03	7.97	76.05	7.05	4
+AI_DS	Artificial Intelligence and Data Science	BTECH	971	7.91	7.81	74.97	7.93	5
+ECE	Electronics and Communication Engineering	MTECH	374	7.83	7.75	74.44	10.96	6
+CSE	Computer Science and Engineering	BTECH	1565	7.81	7.70	74.19	9.90	7
+IT	Information Technology	BTECH	980	7.67	7.52	72.65	12.55	8
+EEE	Electrical and Electronics Engineering	MTECH	267	7.62	7.44	72.35	15.73	9
+MECH	Mechanical Engineering	MTECH	278	7.51	7.30	71.55	18.35	10
+CIVIL	Civil Engineering	MTECH	242	7.42	7.16	70.55	22.73	11
+ECE	Electronics and Communication Engineering	BTECH	1022	7.37	7.18	70.18	20.94	12
+EEE	Electrical and Electronics Engineering	BTECH	692	7.27	7.07	69.05	22.11	13
+MECH	Mechanical Engineering	BTECH	740	7.04	6.69	67.39	30.00	14
+CIVIL	Civil Engineering	BTECH	530	6.90	6.46	66.40	37.92	15
+academic_year	semester_no	enrolled_students	avg_sgpa	avg_marks	avg_pass_rate_pct	avg_attendance_pct	below_75_att_share_pct
+2021-22	1	1323	7.18	66.68	92.84	72.77	51.91
+2021-22	2	1323	7.13	66.17	92.03	72.76	51.88
+2022-23	1	1281	7.25	67.41	93.10	73.08	50.94
+2022-23	2	1281	7.26	67.32	92.97	73.06	50.98
+2022-23	3	1323	7.12	66.29	92.66	72.81	51.68
+2022-23	4	1323	7.23	66.65	92.45	72.73	51.87
+2023-24	1	1296	7.42	69.27	93.93	75.11	45.00
+2023-24	2	1296	7.44	69.35	94.03	75.04	45.10
+2023-24	3	1281	7.27	67.82	93.56	73.13	50.58
+2023-24	4	1281	7.26	67.02	92.70	73.18	50.96
+2023-24	5	1323	7.14	66.41	92.11	72.86	51.50
+2023-24	6	1323	7.15	66.37	92.30	72.81	51.57
+2024-25	1	1295	7.62	71.21	94.95	76.36	41.58
+2024-25	2	1295	7.62	71.27	95.07	76.36	41.70
+2024-25	3	1296	7.44	69.43	94.10	75.12	44.72
+2024-25	4	1296	7.48	69.64	94.26	75.09	45.28
+2024-25	5	1281	7.23	67.22	93.04	73.12	50.98
+2024-25	6	1281	7.29	67.60	93.15	73.18	50.72
+2024-25	7	1323	7.17	66.67	92.27	72.86	51.36
+2024-25	8	1323	6.86	66.73	91.68	72.80	51.64
+2025-26	1	1305	7.63	71.27	94.56	76.11	41.88
+2025-26	2	1305	7.42	71.54	94.05	76.16	41.52
+2025-26	3	1295	7.64	71.62	95.42	76.39	41.32
+2025-26	4	1295	7.46	71.40	94.74	76.42	41.19
+2025-26	5	1296	7.42	69.31	93.77	75.00	44.84
+2025-26	6	1296	7.30	70.09	94.32	75.05	44.96
+2025-26	7	1281	7.27	67.54	93.04	73.27	50.70
+2025-26	8	1281	6.99	67.85	92.48	73.19	50.65
+risk_rank	course_id	course_code	course_name	department_code	course_type	semester_offered	total_attempts	avg_total_marks	pass_rate_pct	backlog_rate_pct	avg_course_attendance_pct
+1	CRS0223	CIV803	Surveying Part 2	CIVIL	ELECTIVE	8	211	60.38	81.04	18.96	65.45
+2	CRS0212	CIV504	Structural Analysis Lab	CIVIL	LAB	5	344	62.57	83.43	16.57	66.41
+3	CRS0221	CIV801	Structural Analysis Part 2	CIVIL	CORE	8	206	59.85	83.50	16.50	65.38
+4	CRS0222	CIV802	Geotechnical Engg Part 2	CIVIL	CORE	8	208	56.99	83.65	16.35	65.26
+5	CRS0218	CIV702	Structural Analysis Part 2	CIVIL	CORE	7	232	56.76	84.48	15.52	65.16
+6	CRS0217	CIV701	Construction Mgmt Part 2	CIVIL	CORE	7	234	59.43	84.62	15.38	64.97
+7	CRS0220	CIV704	Surveying Lab	CIVIL	LAB	7	229	64.55	85.15	14.85	65.31
+8	CRS0210	CIV502	Environmental Engg Part 2	CIVIL	CORE	5	333	57.46	85.29	14.71	65.80
+9	CRS0211	CIV503	Construction Mgmt Part 2	CIVIL	CORE	5	339	61.99	86.14	13.86	66.04
+10	CRS0209	CIV501	Transportation Engg Part 2	CIVIL	CORE	5	345	61.97	86.38	13.62	65.94
+11	CRS0214	CIV602	Construction Mgmt Part 2	CIVIL	CORE	6	325	57.98	86.46	13.54	66.27
+12	CRS0213	CIV601	Environmental Engg Part 2	CIVIL	CORE	6	325	62.28	86.46	13.54	66.68
+13	CRS0216	CIV604	Geotechnical Engg Lab	CIVIL	LAB	6	326	64.40	86.50	13.50	66.12
+14	CRS0191	MEC803	Strength of Materials Part 2	MECH	ELECTIVE	8	294	63.33	87.07	12.93	68.07
+15	CRS0190	MEC802	Fluid Mechanics Part 2	MECH	CORE	8	292	58.84	87.67	12.33	68.44
+vw_attendance_bracket_outcomes.attendance_bracket	vw_attendance_bracket_outcomes.student_count	vw_attendance_bracket_outcomes.student_share_pct	vw_attendance_bracket_outcomes.avg_cgpa	vw_attendance_bracket_outcomes.avg_marks	vw_attendance_bracket_outcomes.avg_active_backlogs	vw_attendance_bracket_outcomes.pct_students_with_backlogs	vw_attendance_bracket_outcomes.placement_eligible_count	vw_attendance_bracket_outcomes.placed_count	vw_attendance_bracket_outcomes.placement_rate_pct	vw_attendance_bracket_outcomes.avg_placed_ctc_lpa
+1. <65% (Critical)	1622	16.46	5.75	57.43	2.63	75.52	946	157	16.60	7.41
+2. 65-75% (Warning)	2194	22.26	7.45	70.20	0.10	9.07	1248	684	54.81	9.36
+3. 75-85% (Satisfactory)	2734	27.74	7.98	75.22	0.00	0.44	1503	1114	74.12	11.16
+4. >85% (Exemplary)	3307	33.55	8.53	80.68	0.00	0.15	1802	1562	86.68	13.40
+c.corr_course_attendance_vs_marks	s.corr_student_attendance_vs_cgpa
+0.6519	0.8363
+cgpa_band	backlog_bucket	total_students	placed_students	placement_rate_pct	avg_attendance_pct	avg_ctc_lpa	max_ctc_lpa
+1. <6.00	0 Backlogs	11	2	18.18	65.73	4.95	5.39
+1. <6.00	1 Backlog	34	5	14.71	62.65	6.64	10.70
+1. <6.00	2+ Backlogs	451	11	2.44	48.93	4.85	7.91
+2. 6.00-6.99	0 Backlogs	429	207	48.25	70.15	7.34	14.66
+2. 6.00-6.99	1 Backlog	178	43	24.16	63.86	7.59	13.42
+2. 6.00-6.99	2+ Backlogs	126	5	3.97	57.59	4.87	6.68
+3. 7.00-7.99	0 Backlogs	1532	995	64.95	76.78	10.02	16.84
+3. 7.00-7.99	1 Backlog	81	18	22.22	65.72	8.31	12.40
+3. 7.00-7.99	2+ Backlogs	17	3	17.65	61.48	6.56	10.67
+4. >=8.00	0 Backlogs	2638	2226	84.38	86.02	12.94	27.91
+4. >=8.00	1 Backlog	2	2	100.00	61.83	12.35	14.12
+industry_sector	package_tier	placed_students	avg_ctc_lpa	median_ctc_lpa	max_ctc_lpa
+Core Engineering	TIER_2 (10-14.99 LPA)	488	12.48	12.48	14.99
+FinTech	TIER_2 (10-14.99 LPA)	476	12.53	12.54	14.99
+IT / Software	TIER_2 (10-14.99 LPA)	454	12.60	12.69	14.98
+Analytics & AI	TIER_2 (10-14.99 LPA)	241	12.49	12.63	14.99
+Core Engineering	TIER_3 (6-9.99 LPA)	240	8.27	8.45	9.98
+IT / Software	TIER_3 (6-9.99 LPA)	232	8.18	8.22	9.98
+Consulting	TIER_2 (10-14.99 LPA)	226	12.71	12.75	14.99
+FinTech	TIER_3 (6-9.99 LPA)	206	8.22	8.24	9.99
+FinTech	TIER_1 (>=15 LPA)	122	17.90	16.24	27.28
+Core Engineering	TIER_1 (>=15 LPA)	122	17.59	16.21	27.51
+Analytics & AI	TIER_3 (6-9.99 LPA)	121	8.35	8.48	9.98
+IT / Software	TIER_1 (>=15 LPA)	107	17.96	16.05	27.91
+Consulting	TIER_3 (6-9.99 LPA)	101	8.29	8.37	9.97
+Consulting	TIER_1 (>=15 LPA)	73	18.01	16.19	27.83
+Core Engineering	STANDARD (<6 LPA)	69	4.97	4.99	5.98
+Analytics & AI	TIER_1 (>=15 LPA)	63	17.65	16.17	27.80
+FinTech	STANDARD (<6 LPA)	60	4.89	4.79	5.93
+IT / Software	STANDARD (<6 LPA)	52	4.80	4.70	5.96
+Consulting	STANDARD (<6 LPA)	31	4.70	4.43	5.96
+Analytics & AI	STANDARD (<6 LPA)	27	4.82	4.51	5.99
+NULL	STANDARD (<6 LPA)	6	0.00	0.00	0.00
+department_code	risk_tier	student_count	avg_cgpa	avg_attendance_pct	total_active_backlogs
+AI_DS	HIGH_RISK	94	5.11	49.45	362
+AI_DS	MEDIUM_RISK	190	7.59	71.07	16
+CIVIL	HIGH_RISK	308	5.90	55.41	770
+CIVIL	MEDIUM_RISK	222	7.41	70.00	25
+CSE	HIGH_RISK	203	5.53	52.84	638
+CSE	MEDIUM_RISK	361	7.54	71.02	24
+ECE	HIGH_RISK	291	5.86	55.64	707
+ECE	MEDIUM_RISK	364	7.36	70.38	35
+EEE	HIGH_RISK	233	5.88	55.96	558
+EEE	MEDIUM_RISK	297	7.42	70.27	17
+IT	HIGH_RISK	168	5.92	55.18	417
+IT	MEDIUM_RISK	326	7.46	70.77	33
+MBA	HIGH_RISK	40	4.48	46.28	104
+MBA	MEDIUM_RISK	86	7.86	71.22	2
+MECH	HIGH_RISK	316	5.86	55.95	764
+MECH	MEDIUM_RISK	352	7.35	70.27	34

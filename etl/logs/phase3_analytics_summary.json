@@ -1,0 +1,42 @@
+{
+  "executive_kpis": {
+    "total_students": "9857",
+    "avg_cgpa": "7.68",
+    "avg_attendance_pct": "77.52",
+    "students_below_75_att": "3816",
+    "students_with_active_backlogs": "1441",
+    "at_risk_students": "3851",
+    "high_risk_students": "1653",
+    "valid_outlier_students": "1242",
+    "placement_cycle_students": "5499",
+    "placed_students": "3517",
+    "overall_placement_rate_pct": "63.96",
+    "avg_accepted_ctc_lpa": "11.64",
+    "median_accepted_ctc_lpa": "11.81",
+    "max_ctc_lpa": "27.91",
+    "corr_student_att_vs_cgpa": "0.8363",
+    "corr_course_att_vs_marks": "0.6519"
+  },
+  "univ_mart_row_counts": {
+    "mart_dept_batch_kpis": 51,
+    "mart_semester_trends": 258,
+    "mart_course_performance": 240,
+    "mart_student_360": 9857,
+    "vw_student_performance_summary": 15,
+    "vw_attendance_bracket_outcomes": 4,
+    "vw_at_risk_students": 3851,
+    "vw_course_backlog_hotspots": 240,
+    "vw_placement_outcomes_by_tier": 224
+  },
+  "exported_csv_rows": {
+    "mart_student_360.csv": 9857,
+    "mart_dept_batch_kpis.csv": 51,
+    "mart_course_performance.csv": 240,
+    "mart_semester_trends.csv": 258,
+    "attendance_bracket_outcomes.csv": 4,
+    "placement_outcomes_by_tier.csv": 224,
+    "placement_sector_distribution.csv": 21,
+    "placement_by_academic_band.csv": 11,
+    "at_risk_students.csv": 3851
+  }
+}

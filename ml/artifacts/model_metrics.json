@@ -1,0 +1,145 @@
+{
+  "placement_classifier": {
+    "train_rows": 4127,
+    "test_rows": 1032,
+    "placed_rate_pct": 68.17,
+    "roc_auc": 0.8822,
+    "accuracy": 0.8246,
+    "precision": 0.8248,
+    "recall": 0.9432,
+    "f1_score": 0.8801,
+    "top_drivers": [
+      {
+        "feature": "active_backlogs",
+        "coefficient": -1.5172
+      },
+      {
+        "feature": "current_cgpa",
+        "coefficient": 0.7871
+      },
+      {
+        "feature": "overall_attendance_pct",
+        "coefficient": 0.6261
+      },
+      {
+        "feature": "department_code_CSE",
+        "coefficient": 0.6154
+      },
+      {
+        "feature": "department_code_CIVIL",
+        "coefficient": -0.5481
+      },
+      {
+        "feature": "department_code_AI_DS",
+        "coefficient": 0.4254
+      },
+      {
+        "feature": "department_code_MECH",
+        "coefficient": -0.3839
+      },
+      {
+        "feature": "department_code_IT",
+        "coefficient": 0.2736
+      },
+      {
+        "feature": "department_code_MBA",
+        "coefficient": 0.2704
+      },
+      {
+        "feature": "program_code_MBA",
+        "coefficient": 0.2704
+      },
+      {
+        "feature": "department_code_EEE",
+        "coefficient": -0.2644
+      },
+      {
+        "feature": "admission_type_LATERAL",
+        "coefficient": 0.1695
+      }
+    ]
+  },
+  "ctc_regressor": {
+    "train_rows": 2813,
+    "test_rows": 704,
+    "mae_lpa": 1.733,
+    "r2_score": 0.5996,
+    "top_drivers": [
+      {
+        "feature": "department_code_AI_DS",
+        "coefficient": 3.2081
+      },
+      {
+        "feature": "department_code_CSE",
+        "coefficient": 2.2325
+      },
+      {
+        "feature": "current_cgpa",
+        "coefficient": 2.1141
+      },
+      {
+        "feature": "department_code_MECH",
+        "coefficient": -2.0319
+      },
+      {
+        "feature": "department_code_CIVIL",
+        "coefficient": -1.9843
+      },
+      {
+        "feature": "department_code_EEE",
+        "coefficient": -1.4643
+      },
+      {
+        "feature": "department_code_ECE",
+        "coefficient": -1.1796
+      },
+      {
+        "feature": "program_code_MBA",
+        "coefficient": 0.8424
+      },
+      {
+        "feature": "department_code_MBA",
+        "coefficient": 0.8424
+      },
+      {
+        "feature": "program_code_MTECH",
+        "coefficient": -0.694
+      }
+    ]
+  },
+  "metadata": {
+    "departments": [
+      "AI_DS",
+      "CIVIL",
+      "CSE",
+      "ECE",
+      "EEE",
+      "IT",
+      "MBA",
+      "MECH"
+    ],
+    "programs": [
+      "BTECH",
+      "MBA",
+      "MTECH"
+    ],
+    "admission_types": [
+      "COUNSELING",
+      "LATERAL",
+      "MANAGEMENT",
+      "MERIT"
+    ],
+    "feature_columns": [
+      "current_cgpa",
+      "overall_attendance_pct",
+      "active_backlogs",
+      "cleared_backlogs",
+      "entry_exam_percentile",
+      "scholarship_flag_num",
+      "department_code",
+      "program_code",
+      "admission_type"
+    ]
+  },
+  "bundle_path": "/Users/falanshsrivastava/Desktop/Big Data/ml/artifacts/placement_risk_bundle.joblib"
+}

@@ -1,0 +1,261 @@
+services:
+  postgres-metastore:
+    image: postgres:16-alpine
+    container_name: univ-postgres-metastore
+    hostname: postgres-metastore
+    environment:
+      POSTGRES_DB: metastore_db
+      POSTGRES_USER: hive
+      POSTGRES_PASSWORD: hive_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - univ-bigdata-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hive -d metastore_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  namenode:
+    image: apache/hadoop:3.3.6
+    platform: linux/amd64
+    container_name: univ-namenode
+    hostname: namenode
+    user: root
+    command: ["hdfs", "namenode"]
+    environment:
+      ENSURE_NAMENODE_DIR: /opt/hadoop/dfs/name/nn
+      HDFS_NAMENODE_OPTS: "-Xms128m -Xmx384m"
+    ports:
+      - "9870:9870"   # HDFS NameNode Web UI
+      - "8020:8020"   # HDFS RPC
+    volumes:
+      - namenode_data:/opt/hadoop/dfs/name
+      - ./conf/hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./conf/hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./conf/hadoop/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ./conf/hadoop/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+      - ./data:/workspace/data
+      - ./sql:/workspace/sql:ro
+    networks:
+      - univ-bigdata-net
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:9870/dfshealth.html >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+
+  datanode:
+    image: apache/hadoop:3.3.6
+    platform: linux/amd64
+    container_name: univ-datanode
+    hostname: datanode
+    user: root
+    command: ["hdfs", "datanode"]
+    environment:
+      HDFS_DATANODE_OPTS: "-Xms128m -Xmx384m"
+    ports:
+      - "9864:9864"   # DataNode Web UI
+    volumes:
+      - datanode_data:/opt/hadoop/dfs/data
+      - ./conf/hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./conf/hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+    depends_on:
+      namenode:
+        condition: service_healthy
+    networks:
+      - univ-bigdata-net
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:9864/ >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+
+  resourcemanager:
+    build:
+      context: ./docker/hive
+    image: univ-hive:4.0.1
+    container_name: univ-resourcemanager
+    hostname: resourcemanager
+    user: root
+    entrypoint: ["/opt/hadoop/bin/yarn"]
+    command: ["resourcemanager"]
+    environment:
+      HADOOP_CONF_DIR: /opt/hadoop/etc/hadoop
+      YARN_RESOURCEMANAGER_OPTS: "-Xms128m -Xmx384m"
+    ports:
+      - "8088:8088"   # YARN ResourceManager Web UI
+      - "8032:8032"
+    volumes:
+      - ./conf/hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./conf/hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./conf/hadoop/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ./conf/hadoop/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+    depends_on:
+      namenode:
+        condition: service_healthy
+      datanode:
+        condition: service_healthy
+    networks:
+      - univ-bigdata-net
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '(: </dev/tcp/resourcemanager/8088) >/dev/null 2>&1 || exit 1'"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+
+  nodemanager:
+    build:
+      context: ./docker/hive
+    image: univ-hive:4.0.1
+    container_name: univ-nodemanager
+    hostname: nodemanager
+    user: root
+    entrypoint: ["/opt/hadoop/bin/yarn"]
+    command: ["nodemanager"]
+    environment:
+      HADOOP_CONF_DIR: /opt/hadoop/etc/hadoop
+      YARN_NODEMANAGER_OPTS: "-Xms128m -Xmx384m"
+    ports:
+      - "8042:8042"   # NodeManager Web UI
+    volumes:
+      - ./conf/hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./conf/hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./conf/hadoop/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ./conf/hadoop/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+    depends_on:
+      resourcemanager:
+        condition: service_healthy
+    networks:
+      - univ-bigdata-net
+
+  hdfs-init:
+    build:
+      context: ./docker/hive
+    image: univ-hive:4.0.1
+    container_name: univ-hdfs-init
+    user: root
+    depends_on:
+      namenode:
+        condition: service_healthy
+      datanode:
+        condition: service_healthy
+    volumes:
+      - ./conf/hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./conf/hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        set -euo pipefail
+        /opt/hadoop/bin/hdfs dfsadmin -safemode wait
+        /opt/hadoop/bin/hdfs dfs -mkdir -p \
+          /tmp /user/hive/warehouse /apps/tez \
+          /data/university/raw/departments \
+          /data/university/raw/batches \
+          /data/university/raw/courses \
+          /data/university/raw/students \
+          /data/university/raw/academic_performance \
+          /data/university/raw/attendance \
+          /data/university/raw/placements \
+          /data/university/curated \
+          /data/university/quarantine \
+          /data/university/mart
+        /opt/hadoop/bin/hdfs dfs -chmod 1777 /tmp
+        /opt/hadoop/bin/hdfs dfs -chmod -R 777 /user/hive/warehouse /data/university
+        if ! /opt/hadoop/bin/hdfs dfs -test -e /apps/tez/tez.tar.gz; then
+          tar -czf /tmp/tez.tar.gz -C /opt/tez .
+          /opt/hadoop/bin/hdfs dfs -put -f /tmp/tez.tar.gz /apps/tez/tez.tar.gz
+          rm -f /tmp/tez.tar.gz
+        fi
+        echo "HDFS directory layout and Tez archive initialized."
+    networks:
+      - univ-bigdata-net
+    restart: "no"
+
+  hive-metastore:
+    build:
+      context: ./docker/hive
+    image: univ-hive:4.0.1
+    container_name: univ-hive-metastore
+    hostname: hive-metastore
+    depends_on:
+      postgres-metastore:
+        condition: service_healthy
+      hdfs-init:
+        condition: service_completed_successfully
+    environment:
+      SERVICE_NAME: metastore
+      DB_DRIVER: postgres
+      HIVE_CUSTOM_CONF_DIR: /hive_custom_conf
+      SERVICE_OPTS: >-
+        -Xms256m -Xmx512m
+        -Djavax.jdo.option.ConnectionDriverName=org.postgresql.Driver
+        -Djavax.jdo.option.ConnectionURL=jdbc:postgresql://postgres-metastore:5432/metastore_db
+        -Djavax.jdo.option.ConnectionUserName=hive
+        -Djavax.jdo.option.ConnectionPassword=hive_password
+    ports:
+      - "9083:9083"
+    volumes:
+      - ./conf/hive/hive-site.xml:/hive_custom_conf/hive-site.xml:ro
+      - ./conf/hive/tez-site.xml:/hive_custom_conf/tez-site.xml:ro
+      - ./conf/hadoop/core-site.xml:/hive_custom_conf/core-site.xml:ro
+      - ./conf/hadoop/hdfs-site.xml:/hive_custom_conf/hdfs-site.xml:ro
+      - ./conf/hadoop/yarn-site.xml:/hive_custom_conf/yarn-site.xml:ro
+      - ./conf/hadoop/mapred-site.xml:/hive_custom_conf/mapred-site.xml:ro
+    networks:
+      - univ-bigdata-net
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '(: </dev/tcp/localhost/9083) >/dev/null 2>&1 || exit 1'"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+
+  hiveserver2:
+    build:
+      context: ./docker/hive
+    image: univ-hive:4.0.1
+    container_name: univ-hiveserver2
+    hostname: hiveserver2
+    depends_on:
+      hive-metastore:
+        condition: service_healthy
+      resourcemanager:
+        condition: service_healthy
+    environment:
+      SERVICE_NAME: hiveserver2
+      IS_RESUME: "true"
+      HIVE_CUSTOM_CONF_DIR: /hive_custom_conf
+      SERVICE_OPTS: >-
+        -Xms256m -Xmx640m
+        -Dhive.metastore.uris=thrift://hive-metastore:9083
+    ports:
+      - "10000:10000"   # Beeline / JDBC Thrift
+      - "10002:10002"   # HiveServer2 Web UI
+    volumes:
+      - ./conf/hive/hive-site.xml:/hive_custom_conf/hive-site.xml:ro
+      - ./conf/hive/tez-site.xml:/hive_custom_conf/tez-site.xml:ro
+      - ./conf/hadoop/core-site.xml:/hive_custom_conf/core-site.xml:ro
+      - ./conf/hadoop/hdfs-site.xml:/hive_custom_conf/hdfs-site.xml:ro
+      - ./conf/hadoop/yarn-site.xml:/hive_custom_conf/yarn-site.xml:ro
+      - ./conf/hadoop/mapred-site.xml:/hive_custom_conf/mapred-site.xml:ro
+      - ./sql:/workspace/sql:ro
+      - ./data:/workspace/data
+    networks:
+      - univ-bigdata-net
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '(: </dev/tcp/localhost/10000) >/dev/null 2>&1 || exit 1'"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+
+volumes:
+  postgres_data:
+  namenode_data:
+  datanode_data:
+
+networks:
+  univ-bigdata-net:
+    driver: bridge

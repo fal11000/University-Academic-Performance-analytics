@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <property>
+        <name>tez.lib.uris</name>
+        <value>hdfs://namenode:8020/apps/tez/tez.tar.gz</value>
+    </property>
+    <property>
+        <name>tez.use.cluster.hadoop-libs</name>
+        <value>true</value>
+    </property>
+    <property>
+        <name>tez.am.resource.memory.mb</name>
+        <value>384</value>
+    </property>
+    <property>
+        <name>tez.am.launch.cmd-opts</name>
+        <value>-Xmx256m</value>
+    </property>
+    <property>
+        <name>tez.task.resource.memory.mb</name>
+        <value>512</value>
+    </property>
+    <property>
+        <name>tez.task.launch.cmd-opts</name>
+        <value>-Xmx384m</value>
+    </property>
+    <property>
+        <name>tez.counters.max</name>
+        <value>1000</value>
+    </property>
+    <property>
+        <name>tez.counters.max.groups</name>
+        <value>200</value>
+    </property>
+</configuration>

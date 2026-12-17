@@ -1,0 +1,38 @@
+# Heavy generated raw datasets & Hadoop/Hive local staging
+data/raw/
+data/curated/*
+!data/curated/.gitkeep
+data/quarantine/*
+!data/quarantine/.gitkeep
+
+# Note: Lightweight Gold mart exports (data/mart_exports/, ~4.5 MB),
+# trained ML artifacts (ml/artifacts/, ~12 KB), and latest ETL audit logs
+# (etl/logs/, ~16 KB) stay tracked so Streamlit runs immediately after clone.
+
+# Python virtual environments & caches
+.git.nosync/
+.venv
+.venv/
+.venv.nosync/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Oversized transient binaries / dumps
+*.log
+*.tar
+*.tar.gz
+*.zip
+*.orc
+*.parquet
+*.h5
+*.ckpt
+
+# OS & IDE files
+.DS_Store
+.vscode/
+.idea/
+*.swp
+.env

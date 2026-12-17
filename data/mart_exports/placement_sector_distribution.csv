@@ -1,0 +1,22 @@
+industry_sector,package_tier,placed_students,avg_ctc_lpa,median_ctc_lpa,max_ctc_lpa
+Core Engineering,TIER_2 (10-14.99 LPA),488,12.48,12.48,14.99
+FinTech,TIER_2 (10-14.99 LPA),476,12.53,12.54,14.99
+IT / Software,TIER_2 (10-14.99 LPA),454,12.60,12.69,14.98
+Analytics & AI,TIER_2 (10-14.99 LPA),241,12.49,12.63,14.99
+Core Engineering,TIER_3 (6-9.99 LPA),240,8.27,8.45,9.98
+IT / Software,TIER_3 (6-9.99 LPA),232,8.18,8.22,9.98
+Consulting,TIER_2 (10-14.99 LPA),226,12.71,12.75,14.99
+FinTech,TIER_3 (6-9.99 LPA),206,8.22,8.24,9.99
+FinTech,TIER_1 (>=15 LPA),122,17.90,16.24,27.28
+Core Engineering,TIER_1 (>=15 LPA),122,17.59,16.21,27.51
+Analytics & AI,TIER_3 (6-9.99 LPA),121,8.35,8.48,9.98
+IT / Software,TIER_1 (>=15 LPA),107,17.96,16.05,27.91
+Consulting,TIER_3 (6-9.99 LPA),101,8.29,8.37,9.97
+Consulting,TIER_1 (>=15 LPA),73,18.01,16.19,27.83
+Core Engineering,STANDARD (<6 LPA),69,4.97,4.99,5.98
+Analytics & AI,TIER_1 (>=15 LPA),63,17.65,16.17,27.80
+FinTech,STANDARD (<6 LPA),60,4.89,4.79,5.93
+IT / Software,STANDARD (<6 LPA),52,4.80,4.70,5.96
+Consulting,STANDARD (<6 LPA),31,4.70,4.43,5.96
+Analytics & AI,STANDARD (<6 LPA),27,4.82,4.51,5.99
+,STANDARD (<6 LPA),6,0.00,0.00,0.00

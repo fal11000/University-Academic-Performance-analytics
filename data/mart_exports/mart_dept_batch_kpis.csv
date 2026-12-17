@@ -1,0 +1,52 @@
+department_code,department_name,school_name,batch_id,batch_year,program_code,graduation_year,total_students,avg_cgpa,median_cgpa,avg_latest_sgpa,avg_marks,students_with_active_backlog,avg_attendance_pct,students_below_75_att,at_risk_students,outlier_students,placement_cycle_students,placed_students,overall_placement_rate_pct,eligible_placement_rate_pct,avg_accepted_ctc_lpa,median_accepted_ctc_lpa,max_ctc_lpa,total_offers_made,mart_refreshed_ts
+AI_DS,Artificial Intelligence and Data Science,School of Computing,B2021_BTECH,2021,BTECH,2025,205,7.77,7.95,7.72,73.56,16,81.50,47,48,20,202,144,71.29,81.36,14.13,13.58,27.28,154,2026-12-17 06:19:56.028
+AI_DS,Artificial Intelligence and Data Science,School of Computing,B2022_BTECH,2022,BTECH,2026,189,7.68,7.90,7.52,72.79,22,79.68,57,58,21,187,135,72.19,80.36,14.03,14.06,23.50,145,2026-12-17 06:19:56.028
+AI_DS,Artificial Intelligence and Data Science,School of Computing,B2023_BTECH,2023,BTECH,2027,174,7.90,8.20,7.80,75.05,19,82.14,33,35,24,0,0,,,,,,0,2026-12-17 06:19:56.028
+AI_DS,Artificial Intelligence and Data Science,School of Computing,B2023_MTECH,2023,MTECH,2025,188,8.28,8.48,8.25,78.55,8,84.44,33,33,22,185,153,82.70,93.29,14.81,14.68,27.78,166,2026-12-17 06:19:56.028
+AI_DS,Artificial Intelligence and Data Science,School of Computing,B2024_BTECH,2024,BTECH,2028,206,8.15,8.39,8.10,77.13,10,84.54,32,32,19,0,0,,,,,,0,2026-12-17 06:19:56.028
+AI_DS,Artificial Intelligence and Data Science,School of Computing,B2024_MTECH,2024,MTECH,2026,193,8.32,8.52,8.20,78.90,8,84.84,33,33,29,188,152,80.85,87.36,15.01,14.64,26.97,176,2026-12-17 06:19:56.028
+AI_DS,Artificial Intelligence and Data Science,School of Computing,B2025_BTECH,2025,BTECH,2029,197,8.02,8.28,7.90,76.22,10,82.58,44,45,26,0,0,,,,,,0,2026-12-17 06:19:56.028
+CIVIL,Civil Engineering,School of Engineering,B2021_BTECH,2021,BTECH,2025,105,6.48,6.52,5.63,62.69,58,63.38,84,84,40,105,26,24.76,40.63,8.14,6.27,24.39,26,2026-12-17 06:19:56.028
+CIVIL,Civil Engineering,School of Engineering,B2022_BTECH,2022,BTECH,2026,107,6.86,6.98,6.35,65.72,45,67.27,79,79,26,107,34,31.78,43.59,7.77,6.46,27.33,39,2026-12-17 06:19:56.028
+CIVIL,Civil Engineering,School of Engineering,B2023_BTECH,2023,BTECH,2027,99,6.93,7.13,6.68,66.57,39,67.78,69,69,19,0,0,,,,,,0,2026-12-17 06:19:56.028
+CIVIL,Civil Engineering,School of Engineering,B2023_MTECH,2023,MTECH,2025,115,7.28,7.53,6.93,69.38,33,70.28,77,77,15,114,50,43.86,50.00,7.56,6.85,27.51,53,2026-12-17 06:19:56.028
+CIVIL,Civil Engineering,School of Engineering,B2024_BTECH,2024,BTECH,2028,101,7.15,7.47,6.74,68.28,29,69.46,67,67,14,0,0,,,,,,0,2026-12-17 06:19:56.028
+CIVIL,Civil Engineering,School of Engineering,B2024_MTECH,2024,MTECH,2026,127,7.54,7.77,7.37,71.60,22,71.69,74,74,16,127,62,48.82,55.86,8.09,6.87,27.09,66,2026-12-17 06:19:56.028
+CIVIL,Civil Engineering,School of Engineering,B2025_BTECH,2025,BTECH,2029,118,7.09,7.46,6.89,68.57,30,69.30,80,80,24,0,0,,,,,,0,2026-12-17 06:19:56.028
+CSE,Computer Science and Engineering,School of Computing,B2021_BTECH,2021,BTECH,2025,299,7.60,7.83,7.44,72.19,45,78.25,113,117,36,293,199,67.92,78.66,12.73,12.61,27.83,218,2026-12-17 06:19:56.028
+CSE,Computer Science and Engineering,School of Computing,B2022_BTECH,2022,BTECH,2026,317,7.55,7.83,7.33,71.80,49,77.47,117,121,33,313,216,69.01,79.12,12.73,12.66,27.01,233,2026-12-17 06:19:56.028
+CSE,Computer Science and Engineering,School of Computing,B2023_BTECH,2023,BTECH,2027,326,7.91,8.07,7.84,74.93,23,81.55,77,78,29,0,0,,,,,,0,2026-12-17 06:19:56.028
+CSE,Computer Science and Engineering,School of Computing,B2023_MTECH,2023,MTECH,2025,293,8.19,8.37,8.13,77.69,15,83.84,53,53,36,290,246,84.83,89.13,13.41,13.00,27.23,273,2026-12-17 06:19:56.028
+CSE,Computer Science and Engineering,School of Computing,B2024_BTECH,2024,BTECH,2028,315,7.99,8.28,7.94,75.73,21,81.56,69,69,30,0,0,,,,,,0,2026-12-17 06:19:56.028
+CSE,Computer Science and Engineering,School of Computing,B2024_MTECH,2024,MTECH,2026,312,8.26,8.46,8.24,78.28,12,83.19,53,53,29,307,256,83.39,90.46,13.81,13.52,26.06,297,2026-12-17 06:19:56.028
+CSE,Computer Science and Engineering,School of Computing,B2025_BTECH,2025,BTECH,2029,308,8.01,8.30,7.96,76.22,17,81.68,73,73,46,0,0,,,,,,0,2026-12-17 06:19:56.028
+ECE,Electronics and Communication Engineering,School of Engineering,B2021_BTECH,2021,BTECH,2025,212,7.12,7.22,6.90,67.66,62,71.63,129,130,30,212,105,49.53,56.76,8.50,8.05,25.10,109,2026-12-17 06:19:56.028
+ECE,Electronics and Communication Engineering,School of Engineering,B2022_BTECH,2022,BTECH,2026,202,7.22,7.37,6.96,68.63,57,72.10,112,114,25,201,103,51.24,58.19,8.47,8.42,24.03,105,2026-12-17 06:19:56.028
+ECE,Electronics and Communication Engineering,School of Engineering,B2023_BTECH,2023,BTECH,2027,233,7.37,7.54,7.15,70.04,45,73.82,121,123,19,0,0,,,,,,0,2026-12-17 06:19:56.028
+ECE,Electronics and Communication Engineering,School of Engineering,B2023_MTECH,2023,MTECH,2025,175,7.79,8.09,7.74,74.08,21,77.50,58,58,15,172,106,61.63,70.67,9.14,9.20,13.66,115,2026-12-17 06:19:56.028
+ECE,Electronics and Communication Engineering,School of Engineering,B2024_BTECH,2024,BTECH,2028,198,7.64,7.87,7.48,72.62,27,76.25,85,85,19,0,0,,,,,,0,2026-12-17 06:19:56.028
+ECE,Electronics and Communication Engineering,School of Engineering,B2024_MTECH,2024,MTECH,2026,199,7.87,8.15,7.76,74.76,20,77.78,76,76,20,196,133,67.86,74.72,9.65,9.64,27.50,143,2026-12-17 06:19:56.028
+ECE,Electronics and Communication Engineering,School of Engineering,B2025_BTECH,2025,BTECH,2029,177,7.55,7.92,7.49,72.41,23,76.12,68,69,20,0,0,,,,,,0,2026-12-17 06:19:56.028
+EEE,Electrical and Electronics Engineering,School of Engineering,B2021_BTECH,2021,BTECH,2025,132,7.05,7.16,6.84,67.06,41,71.23,81,81,25,132,57,43.18,53.77,8.27,7.56,27.76,59,2026-12-17 06:19:56.028
+EEE,Electrical and Electronics Engineering,School of Engineering,B2022_BTECH,2022,BTECH,2026,132,7.17,7.19,6.93,67.90,36,70.62,83,83,15,132,56,42.42,50.00,7.76,7.43,27.80,56,2026-12-17 06:19:56.028
+EEE,Electrical and Electronics Engineering,School of Engineering,B2023_BTECH,2023,BTECH,2027,141,7.38,7.50,7.15,69.85,30,72.97,76,76,14,0,0,,,,,,0,2026-12-17 06:19:56.028
+EEE,Electrical and Electronics Engineering,School of Engineering,B2023_MTECH,2023,MTECH,2025,134,7.56,7.85,7.34,71.94,26,73.49,69,70,16,133,77,57.89,65.81,9.09,8.31,26.42,85,2026-12-17 06:19:56.028
+EEE,Electrical and Electronics Engineering,School of Engineering,B2024_BTECH,2024,BTECH,2028,149,7.46,7.62,7.33,70.66,25,73.03,86,86,14,0,0,,,,,,0,2026-12-17 06:19:56.028
+EEE,Electrical and Electronics Engineering,School of Engineering,B2024_MTECH,2024,MTECH,2026,133,7.68,7.84,7.55,72.77,16,76.12,61,61,14,129,81,62.79,67.50,8.84,8.39,27.05,91,2026-12-17 06:19:56.028
+EEE,Electrical and Electronics Engineering,School of Engineering,B2025_BTECH,2025,BTECH,2029,138,7.27,7.55,7.07,69.49,21,73.32,73,73,16,0,0,,,,,,0,2026-12-17 06:19:56.028
+IT,Information Technology,School of Computing,B2021_BTECH,2021,BTECH,2025,219,7.46,7.63,7.16,70.61,42,75.40,103,105,26,215,129,60.00,68.98,10.76,10.25,27.91,134,2026-12-17 06:19:56.028
+IT,Information Technology,School of Computing,B2022_BTECH,2022,BTECH,2026,188,7.62,7.75,7.48,72.10,26,76.75,78,79,22,186,117,62.90,76.97,11.06,10.73,26.41,129,2026-12-17 06:19:56.028
+IT,Information Technology,School of Computing,B2023_BTECH,2023,BTECH,2027,184,7.68,7.85,7.47,72.69,25,76.84,75,77,15,0,0,,,,,,0,2026-12-17 06:19:56.028
+IT,Information Technology,School of Computing,B2023_MTECH,2023,MTECH,2025,190,8.06,8.33,7.99,76.34,12,80.71,53,53,17,189,143,75.66,82.18,11.41,11.27,25.05,163,2026-12-17 06:19:56.028
+IT,Information Technology,School of Computing,B2024_BTECH,2024,BTECH,2028,174,7.76,7.90,7.70,73.42,16,78.22,59,60,16,0,0,,,,,,0,2026-12-17 06:19:56.028
+IT,Information Technology,School of Computing,B2024_MTECH,2024,MTECH,2026,193,8.00,8.29,7.95,75.76,15,80.34,54,54,21,190,140,73.68,83.83,11.05,11.05,25.06,151,2026-12-17 06:19:56.028
+IT,Information Technology,School of Computing,B2025_BTECH,2025,BTECH,2029,215,7.85,8.08,7.81,74.54,14,80.02,65,66,23,0,0,,,,,,0,2026-12-17 06:19:56.028
+MBA,Master of Business Administration,School of Management,B2024_MBA,2024,MBA,2026,430,8.25,8.50,8.16,78.16,17,85.17,64,65,47,425,358,84.24,89.95,13.69,13.53,27.59,399,2026-12-17 06:19:56.028
+MBA,Master of Business Administration,School of Management,B2025_MBA,2025,MBA,2027,397,8.20,8.45,8.15,77.85,20,84.41,61,61,82,0,0,,,,,,0,2026-12-17 06:19:56.028
+MECH,Mechanical Engineering,School of Engineering,B2021_BTECH,2021,BTECH,2025,151,6.79,6.85,6.33,64.87,57,68.19,112,113,28,150,41,27.33,35.65,8.04,7.19,27.40,42,2026-12-17 06:19:56.028
+MECH,Mechanical Engineering,School of Engineering,B2022_BTECH,2022,BTECH,2026,146,6.90,7.01,6.43,66.07,57,68.15,102,104,37,144,55,38.19,48.67,8.65,7.04,26.29,57,2026-12-17 06:19:56.028
+MECH,Mechanical Engineering,School of Engineering,B2023_BTECH,2023,BTECH,2027,139,7.20,7.38,7.01,68.46,31,70.37,95,95,15,0,0,,,,,,0,2026-12-17 06:19:56.028
+MECH,Mechanical Engineering,School of Engineering,B2023_MTECH,2023,MTECH,2025,149,7.52,7.67,7.32,71.62,28,73.07,89,89,12,148,76,51.35,58.02,7.50,7.26,23.23,82,2026-12-17 06:19:56.028
+MECH,Mechanical Engineering,School of Engineering,B2024_BTECH,2024,BTECH,2028,152,7.24,7.37,6.90,69.32,44,71.63,94,97,25,0,0,,,,,,0,2026-12-17 06:19:56.028
+MECH,Mechanical Engineering,School of Engineering,B2024_MTECH,2024,MTECH,2026,129,7.50,7.80,7.28,71.47,23,73.00,70,70,16,127,67,52.76,59.29,7.48,6.83,26.37,71,2026-12-17 06:19:56.028
+MECH,Mechanical Engineering,School of Engineering,B2025_BTECH,2025,BTECH,2029,152,7.08,7.37,6.80,68.27,33,69.92,100,100,24,0,0,,,,,,0,2026-12-17 06:19:56.028

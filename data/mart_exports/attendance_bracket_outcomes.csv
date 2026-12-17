@@ -1,0 +1,5 @@
+attendance_bracket,student_count,student_share_pct,avg_cgpa,avg_marks,avg_active_backlogs,pct_students_with_backlogs,placement_eligible_count,placed_count,placement_rate_pct,avg_placed_ctc_lpa
+1. <65% (Critical),1622,16.46,5.75,57.43,2.63,75.52,946,157,16.60,7.41
+2. 65-75% (Warning),2194,22.26,7.45,70.20,0.10,9.07,1248,684,54.81,9.36
+3. 75-85% (Satisfactory),2734,27.74,7.98,75.22,0.00,0.44,1503,1114,74.12,11.16
+4. >85% (Exemplary),3307,33.55,8.53,80.68,0.00,0.15,1802,1562,86.68,13.40

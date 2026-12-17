@@ -1,0 +1,224 @@
+{
+  "ingestion_date": "2026-12-17",
+  "all_reconciled": true,
+  "reconciliation": [
+    {
+      "entity": "departments",
+      "raw_rows": 8,
+      "curated_rows": 8,
+      "quarantine_rows": 0,
+      "delta": 0
+    },
+    {
+      "entity": "batches",
+      "raw_rows": 9,
+      "curated_rows": 9,
+      "quarantine_rows": 0,
+      "delta": 0
+    },
+    {
+      "entity": "courses",
+      "raw_rows": 240,
+      "curated_rows": 240,
+      "quarantine_rows": 0,
+      "delta": 0
+    },
+    {
+      "entity": "students",
+      "raw_rows": 10096,
+      "curated_rows": 9857,
+      "quarantine_rows": 239,
+      "delta": 0
+    },
+    {
+      "entity": "academic_performance",
+      "raw_rows": 207018,
+      "curated_rows": 197141,
+      "quarantine_rows": 9877,
+      "delta": 0
+    },
+    {
+      "entity": "attendance",
+      "raw_rows": 802707,
+      "curated_rows": 766930,
+      "quarantine_rows": 35777,
+      "delta": 0
+    },
+    {
+      "entity": "placements",
+      "raw_rows": 6031,
+      "curated_rows": 5819,
+      "quarantine_rows": 212,
+      "delta": 0
+    }
+  ],
+  "quarantine_breakdown": [
+    {
+      "source_table": "raw_academic_performance",
+      "dq_rule_code": "DQ_DUPLICATE_KEY",
+      "count": 1920
+    },
+    {
+      "source_table": "raw_academic_performance",
+      "dq_rule_code": "DQ_INVALID_DATE",
+      "count": 309
+    },
+    {
+      "source_table": "raw_academic_performance",
+      "dq_rule_code": "DQ_MISSING_REQUIRED",
+      "count": 1644
+    },
+    {
+      "source_table": "raw_academic_performance",
+      "dq_rule_code": "DQ_ORPHAN_FK",
+      "count": 4440
+    },
+    {
+      "source_table": "raw_academic_performance",
+      "dq_rule_code": "DQ_OUT_OF_RANGE",
+      "count": 1564
+    },
+    {
+      "source_table": "raw_attendance",
+      "dq_rule_code": "DQ_DUPLICATE_KEY",
+      "count": 6790
+    },
+    {
+      "source_table": "raw_attendance",
+      "dq_rule_code": "DQ_MISSING_REQUIRED",
+      "count": 6020
+    },
+    {
+      "source_table": "raw_attendance",
+      "dq_rule_code": "DQ_ORPHAN_FK",
+      "count": 16984
+    },
+    {
+      "source_table": "raw_attendance",
+      "dq_rule_code": "DQ_OUT_OF_RANGE",
+      "count": 5983
+    },
+    {
+      "source_table": "raw_placements",
+      "dq_rule_code": "DQ_DUPLICATE_KEY",
+      "count": 56
+    },
+    {
+      "source_table": "raw_placements",
+      "dq_rule_code": "DQ_INVALID_DATE",
+      "count": 4
+    },
+    {
+      "source_table": "raw_placements",
+      "dq_rule_code": "DQ_MISSING_REQUIRED",
+      "count": 33
+    },
+    {
+      "source_table": "raw_placements",
+      "dq_rule_code": "DQ_ORPHAN_FK",
+      "count": 100
+    },
+    {
+      "source_table": "raw_placements",
+      "dq_rule_code": "DQ_OUT_OF_RANGE",
+      "count": 19
+    },
+    {
+      "source_table": "raw_students",
+      "dq_rule_code": "DQ_DUPLICATE_KEY",
+      "count": 94
+    },
+    {
+      "source_table": "raw_students",
+      "dq_rule_code": "DQ_INVALID_DATE",
+      "count": 9
+    },
+    {
+      "source_table": "raw_students",
+      "dq_rule_code": "DQ_ORPHAN_FK",
+      "count": 72
+    },
+    {
+      "source_table": "raw_students",
+      "dq_rule_code": "DQ_OUT_OF_RANGE",
+      "count": 64
+    }
+  ],
+  "fact_partitions": [
+    {
+      "table": "fact_academic_performance",
+      "partition": "2021-22",
+      "rows": 10807
+    },
+    {
+      "table": "fact_academic_performance",
+      "partition": "2022-23",
+      "rows": 21239
+    },
+    {
+      "table": "fact_academic_performance",
+      "partition": "2023-24",
+      "rows": 41745
+    },
+    {
+      "table": "fact_academic_performance",
+      "partition": "2024-25",
+      "rows": 65577
+    },
+    {
+      "table": "fact_academic_performance",
+      "partition": "2025-26",
+      "rows": 57773
+    },
+    {
+      "table": "fact_attendance",
+      "partition": "2021-22",
+      "rows": 41400
+    },
+    {
+      "table": "fact_attendance",
+      "partition": "2022-23",
+      "rows": 81421
+    },
+    {
+      "table": "fact_attendance",
+      "partition": "2023-24",
+      "rows": 160897
+    },
+    {
+      "table": "fact_attendance",
+      "partition": "2024-25",
+      "rows": 255161
+    },
+    {
+      "table": "fact_attendance",
+      "partition": "2025-26",
+      "rows": 228051
+    },
+    {
+      "table": "fact_placements",
+      "partition": "2025",
+      "rows": 2667
+    },
+    {
+      "table": "fact_placements",
+      "partition": "2026",
+      "rows": 3152
+    }
+  ],
+  "derived_metrics_sanity": {
+    "attendance": [
+      "76.65",
+      "311308"
+    ],
+    "academic_performance": [
+      "7.56",
+      "10343",
+      "5764"
+    ],
+    "placements": [
+      "3517",
+      "11.66"
+    ]
+  }
+}

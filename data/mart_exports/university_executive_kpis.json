@@ -1,0 +1,18 @@
+{
+  "total_students": "9857",
+  "avg_cgpa": "7.68",
+  "avg_attendance_pct": "77.52",
+  "students_below_75_att": "3816",
+  "students_with_active_backlogs": "1441",
+  "at_risk_students": "3851",
+  "high_risk_students": "1653",
+  "valid_outlier_students": "1242",
+  "placement_cycle_students": "5499",
+  "placed_students": "3517",
+  "overall_placement_rate_pct": "63.96",
+  "avg_accepted_ctc_lpa": "11.64",
+  "median_accepted_ctc_lpa": "11.81",
+  "max_ctc_lpa": "27.91",
+  "corr_student_att_vs_cgpa": "0.8363",
+  "corr_course_att_vs_marks": "0.6519"
+}
