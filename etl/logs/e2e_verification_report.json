@@ -1,56 +1,31 @@
 {
   "python_bin": "/Users/falanshsrivastava/Desktop/Big Data/.venv/bin/python",
   "summary": {
-    "passed": 13,
+    "passed": 7,
     "failed": 0,
     "warnings": 0,
-    "skipped": 0
+    "skipped": 1
   },
   "checks": [
+    {
+      "name": "Required Repo Files",
+      "status": "PASS",
+      "detail": "All 21 core files present"
+    },
     {
       "name": "Local Raw Files",
       "status": "PASS",
       "detail": "7/7 CSVs present (101.7 MiB), manifest total_rows=1,026,109"
     },
     {
+      "name": "Offline Audit Delta",
+      "status": "PASS",
+      "detail": "etl_audit_2026-12-17.json: Raw=1,026,109, Curated=980,004, Quarantine=46,105, delta=0"
+    },
+    {
       "name": "Docker Cluster",
-      "status": "PASS",
-      "detail": "All 7 core services running/healthy (+ hdfs-init rc=0)"
-    },
-    {
-      "name": "HDFS Raw Paths",
-      "status": "PASS",
-      "detail": "/data/university/raw/* has 7 file(s), 101.7 MiB"
-    },
-    {
-      "name": "HDFS Quarantine Path",
-      "status": "PASS",
-      "detail": "/data/university/quarantine has 12 file(s), 5.38 MiB"
-    },
-    {
-      "name": "YARN NodeManager",
-      "status": "PASS",
-      "detail": "At least 1 RUNNING NodeManager active"
-    },
-    {
-      "name": "Hive Schema Coverage",
-      "status": "PASS",
-      "detail": "univ_raw=14, univ_curated=7, univ_quarantine=1, univ_mart=10"
-    },
-    {
-      "name": "HDFS Curated ORC",
-      "status": "PASS",
-      "detail": "/data/university/curated has 195 ORC/data files, 12.02 MiB"
-    },
-    {
-      "name": "Phase 2 Reconciliation",
-      "status": "PASS",
-      "detail": "Curated (980,004) + Quarantine (46,105) = 1,026,109 (delta=0, matches live Hive)"
-    },
-    {
-      "name": "Hive Gold Mart Counts",
-      "status": "PASS",
-      "detail": "student_360=9,857, courses=240, sem_trends=258, dept_batch_kpis=51, at_risk=3,851"
+      "status": "SKIP",
+      "detail": "Skipped via --skip-docker"
     },
     {
       "name": "Mart Exports & Logs",

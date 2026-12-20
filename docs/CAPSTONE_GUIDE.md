@@ -73,6 +73,18 @@ flowchart LR
 - **CTC Distribution:** Mean `11.64 LPA`, Median `11.81 LPA`, Max `27.91 LPA`
 - **Observed Correlations:** Student Attendance vs. CGPA `r = 0.8363`; Course Attendance vs. Total Marks `r = 0.6519`
 
+### Cohort CGPA Spread (`6.90–8.30`, Department × Program Weighted Means)
+| Rank | Department | Program | Students | Weighted Avg CGPA | Avg Marks | Active Backlog % |
+| ---: | :--- | :--- | ---: | ---: | ---: | ---: |
+| 1 | `AI_DS` | `MTECH` | 381 | **8.30** | 78.73 | 4.20% |
+| 2 | `CSE` | `MTECH` | 605 | **8.23** | 77.99 | 4.46% |
+| 3 | `MBA` | `MBA` | 827 | **8.23** | 78.01 | 4.47% |
+| 5 | `AI_DS` | `BTECH` | 971 | **7.91** | 74.97 | 7.93% |
+| 7 | `CSE` | `BTECH` | 1,565 | **7.81** | 74.19 | 9.90% |
+| 12 | `ECE` | `BTECH` | 1,022 | **7.37** | 70.18 | 20.94% |
+| 14 | `MECH` | `BTECH` | 740 | **7.04** | 67.39 | 30.00% |
+| 15 | `CIVIL` | `BTECH` | 530 | **6.90** | 66.40 | 37.92% |
+
 ### Attendance Bracket Outcomes (`data/mart_exports/attendance_bracket_outcomes.csv`)
 | Attendance Band | Students | Share (%) | Avg CGPA | Students w/ Backlogs (%) | Placement Rate (%) | Avg CTC (LPA) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |

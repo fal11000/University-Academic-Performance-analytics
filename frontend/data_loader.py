@@ -25,6 +25,13 @@ def _normalize_bool_col(series: pd.Series) -> pd.Series:
     return series.astype(str).str.strip().str.lower().eq("true")
 
 
+def _fill_unmapped_label(series: pd.Series, fallback: str = "Unmapped / Pending Audit") -> pd.Series:
+    """Replace NaN/blank/'NULL' strings with a clean human-readable audit label."""
+    cleaned = series.fillna("").astype(str).str.strip()
+    is_missing = cleaned.eq("") | cleaned.str.lower().isin(["null", "none", "nan", "n/a"])
+    return cleaned.where(~is_missing, fallback)
+
+
 @st.cache_data(ttl=300)
 def load_mart_datasets() -> dict[str, pd.DataFrame]:
     """Load exported Gold mart CSV tables with normalized types."""
@@ -32,6 +39,11 @@ def load_mart_datasets() -> dict[str, pd.DataFrame]:
     for bool_col in ("scholarship_flag", "at_risk_flag", "outlier_flag"):
         if bool_col in students.columns:
             students[bool_col] = _normalize_bool_col(students[bool_col])
+    if "accepted_industry" in students.columns:
+        placed_mask = students["placement_status"].astype(str).str.upper().eq("PLACED")
+        students.loc[placed_mask, "accepted_industry"] = _fill_unmapped_label(
+            students.loc[placed_mask, "accepted_industry"]
+        )
     for num_col in (
         "current_cgpa",
         "latest_sgpa",
@@ -46,6 +58,10 @@ def load_mart_datasets() -> dict[str, pd.DataFrame]:
         if num_col in students.columns:
             students[num_col] = pd.to_numeric(students[num_col], errors="coerce")
 
+    place_sectors = pd.read_csv(EXPORTS_DIR / "placement_sector_distribution.csv")
+    if "industry_sector" in place_sectors.columns:
+        place_sectors["industry_sector"] = _fill_unmapped_label(place_sectors["industry_sector"])
+
     return {
         "students": students,
         "dept_batch": pd.read_csv(EXPORTS_DIR / "mart_dept_batch_kpis.csv"),
@@ -53,7 +69,7 @@ def load_mart_datasets() -> dict[str, pd.DataFrame]:
         "trends": pd.read_csv(EXPORTS_DIR / "mart_semester_trends.csv"),
         "att_brackets": pd.read_csv(EXPORTS_DIR / "attendance_bracket_outcomes.csv"),
         "place_tiers": pd.read_csv(EXPORTS_DIR / "placement_outcomes_by_tier.csv"),
-        "place_sectors": pd.read_csv(EXPORTS_DIR / "placement_sector_distribution.csv"),
+        "place_sectors": place_sectors,
         "place_acad_bands": pd.read_csv(EXPORTS_DIR / "placement_by_academic_band.csv"),
         "at_risk": pd.read_csv(EXPORTS_DIR / "at_risk_students.csv"),
     }

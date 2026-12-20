@@ -527,6 +527,61 @@ def check_hive_and_reconciliation() -> list[CheckResult]:
     return results
 
 
+REQUIRED_REPO_FILES = [
+    "README.md",
+    "requirements.txt",
+    "docker-compose.yml",
+    "docker/hive/Dockerfile",
+    "docs/CAPSTONE_GUIDE.md",
+    "data/generate_university_data.py",
+    "etl/01_ingest_to_hdfs.py",
+    "etl/02_run_hadoop_etl.py",
+    "etl/03_run_hive_analytics.py",
+    "etl/mr/dq_utils.py",
+    "etl/mr/cleanse_mapper.py",
+    "etl/mr/dedupe_reducer.py",
+    "ml/train_placement_risk_model.py",
+    "frontend/app.py",
+    "frontend/data_loader.py",
+    "frontend/themes.py",
+    "scripts/verify_e2e_pipeline.py",
+    "sql/hive/01_create_tables.sql",
+    "sql/hive/02_load_curated_orc.hql",
+    "sql/hive/03_create_mart_views.sql",
+    "sql/hive/04_analytical_queries.sql",
+]
+
+
+def check_required_files() -> list[CheckResult]:
+    """Verify all required repository source, SQL, config, and documentation files exist."""
+    missing = [rel for rel in REQUIRED_REPO_FILES if not (PROJECT_ROOT / rel).exists()]
+    if missing:
+        return [CheckResult("Required Repo Files", "FAIL", f"Missing files: {missing}")]
+    return [CheckResult("Required Repo Files", "PASS", f"All {len(REQUIRED_REPO_FILES)} core files present")]
+
+
+def check_offline_audit_reconciliation() -> list[CheckResult]:
+    """Verify latest Phase 2 audit JSON locally confirms Curated + Quarantine == Raw (delta = 0)."""
+    audit_files = sorted((PROJECT_ROOT / "etl" / "logs").glob("etl_audit_*.json"))
+    if not audit_files:
+        return [CheckResult("Offline Audit Delta", "FAIL", "No etl/logs/etl_audit_*.json found")]
+    audit = json.loads(audit_files[-1].read_text(encoding="utf-8"))
+    rows = audit.get("reconciliation", [])
+    raw_sum = sum(int(r.get("raw_rows", 0)) for r in rows)
+    cur_sum = sum(int(r.get("curated_rows", 0)) for r in rows)
+    quar_sum = sum(int(r.get("quarantine_rows", 0)) for r in rows)
+    delta_sum = sum(int(r.get("delta", 0)) for r in rows)
+    ok = bool(audit.get("all_reconciled", False)) and delta_sum == 0 and raw_sum == (cur_sum + quar_sum)
+    status = "PASS" if ok else "FAIL"
+    return [
+        CheckResult(
+            "Offline Audit Delta",
+            status,
+            f"{audit_files[-1].name}: Raw={raw_sum:,}, Curated={cur_sum:,}, Quarantine={quar_sum:,}, delta={delta_sum}",
+        )
+    ]
+
+
 def check_mart_exports() -> list[CheckResult]:
     """Verify all 9 mart export CSVs, executive KPI JSON, and Phase 3 summary JSON."""
     results: list[CheckResult] = []
@@ -706,7 +761,9 @@ def main() -> int:
     python_bin = resolve_python_bin()
     results: list[CheckResult] = []
 
+    results.extend(check_required_files())
     results.extend(check_local_raw())
+    results.extend(check_offline_audit_reconciliation())
 
     if args.skip_docker:
         results.append(CheckResult("Docker Cluster", "SKIP", "Skipped via --skip-docker"))

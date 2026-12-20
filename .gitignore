@@ -31,6 +31,7 @@ __pycache__/
 *.ckpt
 
 # OS & IDE files
+.agents/
 .DS_Store
 .vscode/
 .idea/

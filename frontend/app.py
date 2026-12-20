@@ -904,10 +904,14 @@ def _render_tab_placements(
             st.plotly_chart(fig_hm, width="stretch")
 
         with p_col2:
-            placed_only = place_df[place_df["placement_status"] == "PLACED"]
+            placed_only = place_df[place_df["placement_status"] == "PLACED"].copy()
             if placed_only.empty:
                 st.info("No placed records in filtered cohort.")
             else:
+                ind_clean = placed_only["accepted_industry"].fillna("").astype(str).str.strip()
+                missing_ind = ind_clean.eq("") | ind_clean.str.lower().isin(["null", "none", "nan", "n/a"])
+                placed_only["accepted_industry"] = ind_clean.where(~missing_ind, "Unmapped / Pending Audit")
+
                 sec_agg = (
                     placed_only.groupby("accepted_industry", as_index=False)
                     .agg(placed_students=("student_key", "count"), avg_ctc=("accepted_ctc_lpa", "mean"))
@@ -938,7 +942,8 @@ def _render_tab_placements(
                     )
                 )
                 style_plotly_fig(fig_lolli, theme, title="Industry Sector Avg CTC Lollipop (with Placed Count)", height=390, show_legend=False)
-                fig_lolli.update_xaxes(title="Average Accepted CTC (LPA)", range=[0, float(sec_agg["avg_ctc"].max()) * 1.32])
+                max_sec_ctc = max(float(sec_agg["avg_ctc"].max()) * 1.32, 2.0)
+                fig_lolli.update_xaxes(title="Average Accepted CTC (LPA)", range=[0, max_sec_ctc])
                 st.plotly_chart(fig_lolli, width="stretch")
 
     st.divider()
