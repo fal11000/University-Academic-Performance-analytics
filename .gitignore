@@ -20,6 +20,14 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 
+# Alternative Web App (React/Vite/Next) dependencies & build outputs
+web_app/node_modules
+web_app/node_modules.nosync
+web_app/dist/
+web_app/.vite/
+*.tsbuildinfo
+.next/
+
 # Oversized transient binaries / dumps
 *.log
 *.tar

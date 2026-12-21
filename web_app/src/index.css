@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #fbf6ee;
+  }
+
+  html[data-theme="dark"] {
+    background-color: #070b14;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #ede5d8;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #b8aa96;
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #968773;
+  }
+
+  html[data-theme="dark"] ::-webkit-scrollbar-track {
+    background: #0b1120;
+  }
+
+  html[data-theme="dark"] ::-webkit-scrollbar-thumb {
+    background: #334155;
+  }
+
+  html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-grid-bg-dark {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.hero-grid-bg-light {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* 3D Flap / Flip Page Transition Stage */
+.flap-stage {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  overflow-x: clip;
+}
+
+.flap-surface {
+  backface-visibility: hidden;
+}
+
+@keyframes flapEnterForward {
+  0% {
+    opacity: 0;
+    transform: rotateY(32deg) rotateX(-6deg) translateY(10px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes flapExitForward {
+  0% {
+    opacity: 1;
+    transform: rotateY(0deg) rotateX(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotateY(-85deg) rotateX(10deg) scale(0.95);
+  }
+}
+
+@keyframes flapEnterReverse {
+  0% {
+    opacity: 0;
+    transform: rotateY(-32deg) rotateX(6deg) translateY(8px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes flapExitReverse {
+  0% {
+    opacity: 1;
+    transform: rotateY(0deg) rotateX(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotateY(85deg) rotateX(10deg) scale(0.95);
+  }
+}
+
+.flap-enter-forward {
+  transform-origin: right center;
+  animation: flapEnterForward 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.flap-exit-forward {
+  transform-origin: left center;
+  will-change: transform, opacity;
+  pointer-events: none;
+  animation: flapExitForward 340ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.flap-enter-reverse {
+  transform-origin: left center;
+  animation: flapEnterReverse 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.flap-exit-reverse {
+  transform-origin: right center;
+  will-change: transform, opacity;
+  pointer-events: none;
+  animation: flapExitReverse 340ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes caretBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.typewriter-caret {
+  animation: caretBlink 900ms steps(1, end) infinite;
+}
+
+@keyframes popoverPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.popover-pop-in {
+  animation: popoverPopIn 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes targetSpotlight {
+  0% {
+    box-shadow:
+      0 0 0 0 transparent,
+      0 0 0 0 transparent;
+  }
+  18% {
+    box-shadow:
+      0 0 0 3px var(--spot-ring, rgba(194, 65, 12, 0.82)),
+      0 0 34px -2px var(--spot-glow, rgba(217, 119, 6, 0.32));
+  }
+  70% {
+    box-shadow:
+      0 0 0 3px var(--spot-ring, rgba(194, 65, 12, 0.72)),
+      0 0 26px -4px var(--spot-glow, rgba(217, 119, 6, 0.25));
+  }
+  100% {
+    box-shadow:
+      0 0 0 0 transparent,
+      0 0 0 0 transparent;
+  }
+}
+
+.target-spotlight {
+  border-radius: 1rem;
+  animation: targetSpotlight 1700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .flap-stage {
+    perspective: none;
+  }
+
+  .flap-enter-forward,
+  .flap-exit-forward,
+  .flap-enter-reverse,
+  .flap-exit-reverse,
+  .popover-pop-in,
+  .typewriter-caret {
+    animation: none;
+    transform: none;
+  }
+
+  .target-spotlight {
+    animation: none;
+    border-radius: 1rem;
+    box-shadow: 0 0 0 3px var(--spot-ring, rgba(194, 65, 12, 0.82));
+  }
+}

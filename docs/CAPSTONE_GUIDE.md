@@ -152,3 +152,21 @@ docker compose down
   We use stratified/held-out train-test splits (`model_metrics.json`), interpretable regularized linear models (`LogisticRegression` + `Ridge`), and serialize a single `.joblib` bundle (`placement_risk_bundle.joblib`) cached in Streamlit so inference runs in milliseconds.
 - **Q5: What happens if a judge asks to verify data directly inside HDFS or Hive during the viva?**  
   Run `python3 scripts/verify_e2e_pipeline.py` (queries live HiveServer2 via Beeline, checks HDFS `/data/university/*` and YARN NodeManager, and validates every export CSV and Streamlit tab).
+
+---
+
+## 7. Alternative Executive Intelligence Web App (`web_app/`)
+
+In addition to the 5-view Streamlit dashboard (`frontend/app.py`), the repository includes a standalone **React 18 + TypeScript + Vite 5 + Tailwind CSS + Apache ECharts** executive app under `web_app/`:
+
+1. **Act 1 — Executive Brief:** 4 top-level KPI cards (Curated Students, Cohort CGPA Spread, Placement Conversion, Accepted CTC Profile) + an interactive Apache ECharts Cohort Comparison (`Department × Program`).
+2. **Act 2 — Outlier & Quarantine Triage:** Live `Delta = 0` audit reconciliation bar (`univ_raw` vs. `univ_curated` + `univ_quarantine`), filterable statistical outlier watchlist, and explicit highlighting of `PLACED` rows with unmapped/blank industry sector cleanly labeled **`Unmapped / Pending Audit`**.
+3. **Act 3 — What-If Simulator:** Interactive sliders (Attendance %, Active Backlogs, Cleared Backlogs, CGPA, Department, Program) backed by the exact fitted scikit-learn `LogisticRegression` & `Ridge` weights from `ml/artifacts/placement_risk_bundle.joblib`, rendered with an Apache ECharts probability gauge and log-odds feature attribution chart.
+
+### Launch Commands
+```bash
+cd web_app
+npm install          # First time only (excluded via .gitignore)
+npm run dev          # Serves UI on http://localhost:5175 + live /api/executive-bundle.json from ../data/mart_exports/
+npm run build        # Verifies TypeScript types & production bundle (excluded via .gitignore)
+```
