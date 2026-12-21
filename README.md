@@ -1,15 +1,15 @@
 <div align="center">
 
 <!-- HERO BANNER -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:1e3a8a,100:0ea5e9&height=210&section=header&text=University%20Academic%20Analytics&fontSize=38&fontColor=ffffff&fontAlignY=38&desc=End-to-End%20Big%20Data%20Capstone%20%7C%20Hadoop%20HDFS%20%E2%80%A2%20MapReduce%20%E2%80%A2%20Apache%20Hive%204%20%E2%80%A2%20ML%20%E2%80%A2%20Streamlit&descAlignY=60&descSize=15" width="100%" alt="Banner"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:1e3a8a,100:0ea5e9&height=210&section=header&text=University%20Academic%20Analytics&fontSize=38&fontColor=ffffff&fontAlignY=38&desc=End-to-End%20Big%20Data%20Capstone%20%7C%20Hadoop%20HDFS%20%E2%80%A2%20Apache%20Hive%204%20%E2%80%A2%20ML%20%E2%80%A2%20React%20%2B%20ECharts%20%26%20Streamlit&descAlignY=60&descSize=15" width="100%" alt="Banner"/>
 
 <!-- BADGES -->
 <p>
   <img src="https://img.shields.io/badge/Hadoop-3.3.6-FFCC00?style=for-the-badge&logo=apachehadoop&logoColor=000000" alt="Hadoop"/>
   <img src="https://img.shields.io/badge/Apache%20Hive-4.x%20(Tez%20%2B%20ORC)-FDEE21?style=for-the-badge&logo=apachehive&logoColor=000000" alt="Hive"/>
+  <img src="https://img.shields.io/badge/React%2018-Vite%20%2B%20ECharts-0ea5e9?style=for-the-badge&logo=react&logoColor=white" alt="React + Vite"/>
   <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
-  <img src="https://img.shields.io/badge/Streamlit-Multi--Theme%20UI-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit"/>
-  <img src="https://img.shields.io/badge/Plotly-Interactive%20Viz-3F4F75?style=for-the-badge&logo=plotly&logoColor=white" alt="Plotly"/>
+  <img src="https://img.shields.io/badge/Streamlit-Plotly%20UI-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit"/>
   <img src="https://img.shields.io/badge/Docker-Containerized-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker"/>
 </p>
 
@@ -28,14 +28,15 @@
 
 ## 📌 Project Overview
 
-This capstone project (**University-Wide Academic Performance Analytics with Hadoop ETL**) implements a complete **Medallion Data Warehouse** (`Raw` → `Quarantine` / `Curated` → `Gold Mart`) on top of **Dockerized Hadoop (HDFS + YARN)** and **Apache Hive 4.x (Tez + ORC/Snappy)**, paired with an interpretable **Machine Learning Risk & Placement Predictor** and a **Multi-Template Streamlit + Plotly Dashboard**.
+This capstone project (**University-Wide Academic Performance Analytics with Hadoop ETL**) implements a complete **Medallion Data Warehouse** (`Raw` → `Quarantine` / `Curated` → `Gold Mart`) on top of **Dockerized Hadoop (HDFS + YARN)** and **Apache Hive 4.x (Tez + ORC/Snappy)**, paired with an interpretable **Machine Learning Risk & Placement Predictor**, a **React + Vite + Apache ECharts Executive Web Studio (`web_app/`)**, and a **Streamlit + Plotly Dashboard (`frontend/`)**.
 
 ### ✨ Key Highlights
-* **1.03M+ Raw Rows Across 7 Relational Entities:** Covers `departments`, `batches`, `courses`, `students`, `academic_performance`, `attendance`, and `placements`.
+* **1.02M+ Raw Rows Across 7 Relational Entities:** Covers `departments`, `batches`, `courses`, `students`, `academic_performance`, `attendance`, and `placements` (`1,026,109` raw rows -> `980,004` curated + `46,105` quarantined).
 * **100% Audit Reconciliation (`delta = 0`):** Every single raw record is mathematically accounted for as either **Curated** or **Quarantined** (`raw_rows = curated_rows + quarantine_rows`).
-* **Realistic, Non-Uniform Cohort Data:** Cohort-aware distributions across departments (`CSE`, `AI_DS`, `IT`, `ECE`, `EEE`, `MECH`, `CIVIL`, `MBA`), programs (`BTECH`, `MTECH`, `MBA`), batches, and semesters—including legitimate high/low outliers and invalid out-of-range records routed to quarantine.
+* **Realistic Cohort Spread & Outlier Triage:** Cohort-aware distributions across departments (`CSE`, `AI_DS`, `IT`, `ECE`, `EEE`, `MECH`, `CIVIL`, plus `MBA` in ETL), valid extreme outliers flagged cleanly, and invalid out-of-bounds values isolated in quarantine.
 * **Hive 4.x Gold Layer (`univ_mart`):** Pre-aggregated ORC tables (`mart_student_360`, `mart_course_performance`, `mart_semester_trends`, `mart_dept_batch_kpis`) and semantic reporting views (`vw_*`).
-* **Interactive Multi-Theme Analytics Studio:** 4 switchable UI templates (*Executive Obsidian*, *Academic Royal*, *Emerald Analytics*, *Sunset Coral Studio*) with zero-truncation KPI cards, Sankey pipeline audits, and a live **"What-If" Placement Simulator**.
+* **Executive React + ECharts Web Studio (`web_app/`):** Full-screen welcome cover with typewriter tagline, plain-English *About the Project* story, 3D flap page transitions, 4 UI themes (*Warm Editorial*, *Dark Glass*, *Clean Academic Light*, *Mint / Teal*), B.Tech & M.Tech KPIs (`9,030` students, `11.40 LPA` avg / `27.91 LPA` top salary), a template-driven **Summarize by Visuals** studio (8 chart types), a dedicated **Data** tab, and a live **What-If Simulator**.
+* **Multi-Template Streamlit UI (`frontend/`):** Alternative Python BI dashboard with Plotly charts and optional live HiveServer2 queries.
 
 ---
 
@@ -66,7 +67,8 @@ flowchart LR
 
     subgraph S6["6️⃣ ML & BI Presentation"]
         ML["ML Predictor\n(ml/train_placement_risk_model.py)"]
-        UI["Streamlit + Plotly\n4 Themes • 5 Tabs\nLive HiveServer2 Option"]
+        WEB["React + Vite + ECharts\n(web_app/ — Primary Web Studio)"]
+        UI["Streamlit + Plotly\n(frontend/ — 4 Themes • 5 Tabs)"]
     end
 
     CSV -->|"01_ingest_to_hdfs.py"| RAW
@@ -75,7 +77,9 @@ flowchart LR
     MR --> QUAR
     CUR -->|"03_run_hive_analytics.py"| MART
     MART -->|"data/mart_exports/"| ML
+    MART -->|"data/mart_exports/"| WEB
     MART -->|"data/mart_exports/"| UI
+    ML --> WEB
     ML --> UI
 ```
 
@@ -90,7 +94,8 @@ flowchart LR
 | **Batch ETL** | Hadoop Streaming (Python on YARN) | Distributed cleansing, normalization, deduplication, and Distributed-Cache FK validation |
 | **Data Warehouse** | Apache Hive 4.x (Tez + ORC/Snappy) | Schema-on-read `univ_raw`, partitioned `univ_curated`, `univ_quarantine`, and `univ_mart` |
 | **Analytics & ML** | Python, Pandas, Scikit-learn | Statistical correlations, baseline placement & risk prediction (`ml/`) |
-| **Frontend UI** | Streamlit & Plotly | Multi-template interactive dashboard with cohort filters & What-If Simulator |
+| **Primary Web Studio** | React 18, TypeScript, Vite, Tailwind CSS, Apache ECharts | Full-screen cover, 3D page flaps, 4 themes, visual templates, Data tab & What-If Simulator (`web_app/`) |
+| **Alternative BI UI** | Streamlit & Plotly | Multi-template Python dashboard with cohort filters & live HiveServer2 option (`frontend/`) |
 
 ---
 
@@ -134,7 +139,22 @@ flowchart LR
 
 ---
 
-## 🖥️ Multi-Template Streamlit Dashboard
+## 🌐 Interactive React + ECharts Web Studio (`web_app/`)
+
+Focused cleanly on **`B.Tech` and `M.Tech`** across **14 cohorts** (`9,030` students in `web_app/` views), served live over Vite middleware from `data/mart_exports/`, `etl/logs/`, and serialized `ml/artifacts/`.
+
+| View / Feature | What It Includes |
+| :--- | :--- |
+| **Welcome Cover & About Project** | Full-screen entry gate with animated Big Data tagline, compact *Pipeline Flow* popover (`HDFS -> MapReduce -> Hive ORC -> Gold Marts`), simple-English Problem & Solution walkthrough, and **3D page-flip transitions** |
+| **Executive Summary & Charts** | KPI cards (`9,030` students, `6.91–8.30` CGPA spread, `62.26%` placed, `11.40 LPA` avg / `27.91 LPA` top package), 4 tailored **Branch & Degree Comparison** charts (Horizontal Bar, Area Line, Column with `27.91 LPA` Top Offer markers, Backlog Pie), and 4 **Degree & Salary Deep Dive** charts |
+| **Outliers & Data Audit Cards** | `Data Cleaning Check` (`1,026,109` raw -> `980,004` clean + `46,105` quarantine) & `Missing Job Sector Cleanup` (`Unmapped / Pending Audit`) with one-click jumps to the **Data** tab |
+| **Summarize by Visuals** | **4 layout templates** (*Editorial Bento*, *Slide Deck 2×4*, *Widescreen Story*, *Chapter Studio*), quick presets, 4 cohort filters, and **8 chart types** (Heatmap, Line, Scatter, Donut, Histogram, Smooth KDE Density, Area, Stacked/Grouped Bar) |
+| **`Data` Tab** | Dedicated searchable, sortable, paginated table of highlighted/at-risk/top-performer student records with instant **`What-If`** handoff back to the simulator |
+| **What-If Simulator** | Interactive sliders for Branch, Degree, Entry Type, Current CGPA, Class Attendance %, Pending Backlogs & Backlogs Cleared powered by scikit-learn weights |
+
+---
+
+## 🖥️ Multi-Template Streamlit Dashboard (`frontend/`)
 
 | Tab | What You Can Explore |
 | :--- | :--- |
@@ -173,8 +193,15 @@ Big Data/
 │       └── 04_analytical_queries.sql# Executive, trend, correlation & hotspot queries
 ├── ml/
 │   └── train_placement_risk_model.py# Baseline ML training & evaluation artifact generator
+├── web_app/
+│   ├── src/
+│   │   ├── App.tsx                  # 3D-flap router: Cover, About, Dashboard, Visuals & Data
+│   │   ├── components/              # Charts, DataTabView, SummarizeVisualsView, Simulator, Cover
+│   │   └── utils/                   # Theme tokens, 3D motion, ML inference & visual analytics
+│   ├── package.json                 # React 18 + Vite + Tailwind + Apache ECharts 5
+│   └── vite.config.ts               # Serves /api/executive-bundle.json from mart exports & ML
 ├── frontend/
-│   └── app.py                       # Multi-template Streamlit + Plotly dashboard
+│   └── app.py                       # Alternative multi-template Streamlit + Plotly dashboard
 ├── scripts/
 │   └── verify_e2e_pipeline.py       # End-to-end health & smoke verification
 ├── docs/
@@ -203,12 +230,17 @@ python3 etl/02_run_hadoop_etl.py
 python3 etl/03_run_hive_analytics.py
 ```
 
-### 3. Train ML Predictor & Launch the Dashboard
+### 3. Train ML Predictor & Launch a Frontend Dashboard
 ```bash
 # Phase 4A: Train baseline placement/risk model
 python3 ml/train_placement_risk_model.py
 
-# Phase 4B: Launch Streamlit Multi-Template Dashboard
+# Option A (Recommended): Launch the React + Vite + ECharts Web Studio (http://localhost:5175/)
+cd web_app
+npm install
+npm run dev
+
+# Option B: Launch the alternative Streamlit Multi-Template Dashboard (http://localhost:8501/)
 streamlit run frontend/app.py
 ```
 
