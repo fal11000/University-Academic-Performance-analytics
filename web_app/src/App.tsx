@@ -80,7 +80,7 @@ export function App() {
 
   useEffect(() => {
     let active = true;
-    fetch("/api/executive-bundle.json")
+    fetch(`${import.meta.env.BASE_URL}api/executive-bundle.json`)
       .then(async (res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
         return (await res.json()) as ExecutiveBundle;

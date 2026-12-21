@@ -531,7 +531,8 @@ function attachMartMiddleware(middlewares: Connect.Server) {
   });
 }
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
+  base: command === "build" ? "./" : "/",
   root: __dirname,
   plugins: [
     react(),
@@ -543,6 +544,14 @@ export default defineConfig({
       configurePreviewServer(server) {
         attachMartMiddleware(server.middlewares);
       },
+      generateBundle() {
+        const payload = buildExecutiveBundle();
+        this.emitFile({
+          type: "asset",
+          fileName: "api/executive-bundle.json",
+          source: JSON.stringify(payload),
+        });
+      },
     },
   ],
   server: {
@@ -550,4 +559,4 @@ export default defineConfig({
     port: 5175,
     strictPort: false,
   },
-});
+}));
